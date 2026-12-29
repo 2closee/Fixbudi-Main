@@ -32,35 +32,16 @@ AS $$
 $$;
 
 -- 2) Tighten policies: drop overly permissive ones if they exist
-DO $$ BEGIN
-  -- Repair Center policies
-  IF EXISTS (SELECT 1 FROM pg_policies WHERE schemaname='public' AND tablename='Repair Center' AND polname='Allow public read access to repair centers') THEN
-    DROP POLICY "Allow public read access to repair centers" ON public."Repair Center";
-  END IF;
-  IF EXISTS (SELECT 1 FROM pg_policies WHERE schemaname='public' AND tablename='Repair Center' AND polname='Allow public insert to repair centers') THEN
-    DROP POLICY "Allow public insert to repair centers" ON public."Repair Center";
-  END IF;
-  IF EXISTS (SELECT 1 FROM pg_policies WHERE schemaname='public' AND tablename='Repair Center' AND polname='Allow public update to repair centers') THEN
-    DROP POLICY "Allow public update to repair centers" ON public."Repair Center";
-  END IF;
-  IF EXISTS (SELECT 1 FROM pg_policies WHERE schemaname='public' AND tablename='Repair Center' AND polname='Allow public delete to repair centers') THEN
-    DROP POLICY "Allow public delete to repair centers" ON public."Repair Center";
-  END IF;
-
-  -- settings policies
-  IF EXISTS (SELECT 1 FROM pg_policies WHERE schemaname='public' AND tablename='settings' AND polname='Allow public read access to settings') THEN
-    DROP POLICY "Allow public read access to settings" ON public.settings;
-  END IF;
-  IF EXISTS (SELECT 1 FROM pg_policies WHERE schemaname='public' AND tablename='settings' AND polname='Allow public insert to settings') THEN
-    DROP POLICY "Allow public insert to settings" ON public.settings;
-  END IF;
-  IF EXISTS (SELECT 1 FROM pg_policies WHERE schemaname='public' AND tablename='settings' AND polname='Allow public update to settings') THEN
-    DROP POLICY "Allow public update to settings" ON public.settings;
-  END IF;
-  IF EXISTS (SELECT 1 FROM pg_policies WHERE schemaname='public' AND tablename='settings' AND polname='Allow public delete to settings') THEN
-    DROP POLICY "Allow public delete to settings" ON public.settings;
-  END IF;
-END $$;
+DROP POLICY IF EXISTS "Allow public read access to repair centers" ON public."Repair Center";
+DROP POLICY IF EXISTS "Allow public insert to repair centers" ON public."Repair Center";
+DROP POLICY IF EXISTS "Allow public update to repair centers" ON public."Repair Center";
+DROP POLICY IF EXISTS "Allow public delete to repair centers" ON public."Repair Center";
+DROP POLICY IF EXISTS "Allow public read access to settings" ON public.settings;
+DROP POLICY IF EXISTS "Allow public insert to settings" ON public.settings;
+DROP POLICY IF EXISTS "Allow public update to settings" ON public.settings;
+DROP POLICY IF EXISTS "Allow public delete to settings" ON public.settings;
+DROP POLICY IF EXISTS "Users can view own roles or admins can view all" ON public.user_roles;
+DROP POLICY IF EXISTS "Admins manage roles" ON public.user_roles;
 
 -- 3) Ensure RLS is enabled
 ALTER TABLE public."Repair Center" ENABLE ROW LEVEL SECURITY;
@@ -113,12 +94,12 @@ FOR DELETE
 USING (public.has_role(auth.uid(), 'admin'));
 
 -- user_roles table policies
-CREATE POLICY IF NOT EXISTS "Users can view own roles or admins can view all"
+CREATE POLICY "Users can view own roles or admins can view all"
 ON public.user_roles
 FOR SELECT
 USING (auth.uid() = user_id OR public.has_role(auth.uid(), 'admin'));
 
-CREATE POLICY IF NOT EXISTS "Admins manage roles"
+CREATE POLICY "Admins manage roles"
 ON public.user_roles
 FOR ALL
 USING (public.has_role(auth.uid(), 'admin'))

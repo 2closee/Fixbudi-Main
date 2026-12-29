@@ -1,0 +1,5 @@
+project_id = "appliance-aid-local"
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]

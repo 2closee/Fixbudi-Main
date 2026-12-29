@@ -26,6 +26,7 @@ USING (
 );
 
 -- Allow admins to update repair centers
+DROP POLICY IF EXISTS "Admins can update repair centers" ON "Repair Center";
 CREATE POLICY "Admins can update repair centers" 
 ON "Repair Center" 
 FOR UPDATE 
@@ -33,6 +34,7 @@ USING (has_role(auth.uid(), 'admin'::app_role))
 WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 
 -- Allow admins to delete repair centers
+DROP POLICY IF EXISTS "Admins can delete repair centers" ON "Repair Center";
 CREATE POLICY "Admins can delete repair centers" 
 ON "Repair Center" 
 FOR DELETE 

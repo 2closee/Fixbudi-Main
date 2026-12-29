@@ -6,7 +6,7 @@
 DROP VIEW IF EXISTS public.repair_centers_public;
 
 CREATE VIEW public.repair_centers_public
-WITH (security_invoker = true) AS
+WITH (security_invoker = False) AS
 SELECT 
   id,
   name,

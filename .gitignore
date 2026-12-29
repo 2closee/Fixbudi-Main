@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# Supabase local state
+supabase/.temp/
+supabase/.branches/
+local-supabase/supabase/.temp/
+local-supabase/supabase/.branches/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

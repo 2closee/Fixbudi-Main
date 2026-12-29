@@ -1,9 +1,7 @@
 import type { SmsMessage, SmsResult } from "./types.ts";
 import { termiiProvider } from "./termii.ts";
-import { twilioProvider } from "./twilio.ts";
 
-// Termii first (cheaper, local NG routing), Twilio as failover.
-const providers = [termiiProvider, twilioProvider];
+const providers = [termiiProvider];
 
 export async function sendSms(message: SmsMessage): Promise<SmsResult> {
   const configured = providers.filter((p) => p.isConfigured());

@@ -33,13 +33,6 @@ FROM public."Repair Center";
 GRANT SELECT ON public.repair_centers_public TO anon;
 GRANT SELECT ON public.repair_centers_public TO authenticated;
 
--- Add RLS policy for the public view to be explicitly controlled
-ALTER TABLE public.repair_centers_public ENABLE ROW LEVEL SECURITY;
-
-CREATE POLICY "Public directory access" ON public.repair_centers_public
-FOR SELECT 
-USING (true);
-
 -- Verify no public access to main table by checking policies
 -- The main "Repair Center" table should now only be accessible to:
 -- 1. Admins (all operations)

@@ -9,6 +9,7 @@ DROP POLICY IF EXISTS "Allow public delete to repair centers" ON public."Repair 
 ALTER TABLE public."Repair Center" ENABLE ROW LEVEL SECURITY;
 
 -- 2) Read access for authenticated users only
+DROP POLICY IF EXISTS "Authenticated users can read repair centers" ON public."Repair Center";
 CREATE POLICY "Authenticated users can read repair centers"
 ON public."Repair Center"
 FOR SELECT
@@ -16,12 +17,14 @@ TO authenticated
 USING (true);
 
 -- 3) Admin-only write access via has_role()
+DROP POLICY IF EXISTS "Admins can insert repair centers" ON public."Repair Center";
 CREATE POLICY "Admins can insert repair centers"
 ON public."Repair Center"
 FOR INSERT
 TO authenticated
 WITH CHECK (public.has_role(auth.uid(), 'admin'::app_role));
 
+DROP POLICY IF EXISTS "Admins can update repair centers" ON public."Repair Center";
 CREATE POLICY "Admins can update repair centers"
 ON public."Repair Center"
 FOR UPDATE
@@ -29,6 +32,7 @@ TO authenticated
 USING (public.has_role(auth.uid(), 'admin'::app_role))
 WITH CHECK (public.has_role(auth.uid(), 'admin'::app_role));
 
+DROP POLICY IF EXISTS "Admins can delete repair centers" ON public."Repair Center";
 CREATE POLICY "Admins can delete repair centers"
 ON public."Repair Center"
 FOR DELETE
